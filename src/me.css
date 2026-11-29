@@ -354,3 +354,11 @@ html[dir=rtl] .demo.play .sms{animation-name:smsr}
   .field i.on{transform:scale(1.12)}
   .ch{transform:none;filter:none}
 }
+
+/* v10: shark card: content above the fin, no dead space on phones */
+.card--shark>span{position:relative;z-index:1}
+.card--shark .fin{z-index:0}
+@media (max-width:899px){
+  .card{min-height:0}
+  .card .card__cta{margin-top:20px}
+}
