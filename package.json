@@ -10,6 +10,13 @@
   "author": "",
   "license": "ISC",
   "devDependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/anton": "^6.0.1",
+    "@fontsource/aref-ruqaa": "^6.0.0",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+    "@fontsource/jetbrains-mono": "^6.0.1",
+    "@fontsource/lalezar": "^6.0.1",
     "typescript": "^5.9.3",
     "vite": "^6.4.6"
   },

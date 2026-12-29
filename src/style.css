@@ -1,3 +1,7 @@
+@import "@fontsource-variable/archivo/wdth.css";
+@import "@fontsource/jetbrains-mono/latin-400.css";
+@import "@fontsource/jetbrains-mono/latin-500.css";
+@import "@fontsource/aref-ruqaa/arabic-700.css";
 :root {
   --paper: #ECE9E2;
   --ink: #0E0E0E;
@@ -14,7 +18,7 @@ body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
-  font-family: Archivo, system-ui, sans-serif;
+  font-family: "Archivo Variable", Archivo, system-ui, sans-serif;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
@@ -25,7 +29,7 @@ p { margin: 0; }
 
 .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: .03em; }
 .mega {
-  font-family: Archivo, sans-serif;
+  font-family: "Archivo Variable", Archivo, sans-serif;
   font-stretch: 62%;
   font-variation-settings: "wdth" 62;
   font-weight: 900;

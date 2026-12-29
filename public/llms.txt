@@ -1,0 +1,40 @@
+# Hossam Fahmy
+
+> Senior Software Engineer at VOIS (Vodafone Intelligent Solutions) in Cairo, Egypt. Builds Angular and React platforms for Vodafone Germany's Web Factory that ship across 28 countries.
+
+## Role
+
+- Public title: Senior Software Engineer. Official title at VOIS: Senior Frontend Developer (October 2025 to present); Frontend Developer (April 2024 to September 2025).
+- Leads frontend architecture, reviews code and mentors four engineers.
+- Before VOIS: Frontend Engineer at Obeikan Digital (from July 2023), Frontend Developer Intern at Imkan Solutions (2018).
+- Stack: Angular, React, Next.js, TypeScript, RxJS, NgRx, Node.js, Express, PostgreSQL, MongoDB, AWS, Docker, Azure DevOps.
+
+## Results
+
+- vodafone.de/stoerung: 50K+ monthly users, 99.9% availability, load time cut by 35% through AOT compilation, lazy loading and bundle splitting.
+- Shared component libraries that cut feature development time by 25%.
+- An enterprise Angular migration shipped two weeks early with zero production defects.
+- YallaGo (side build): retention +85%, bundle size -40%, API calls -60%.
+- Sarild (side build): form builder with 500+ fields and tables with 50K+ records.
+- Madar logistics platform at Obeikan Digital: +40% performance across 5 major releases.
+
+## Recognition
+
+- Vodafone Star Award, four times (including Web App Optimization, February 2025, and Agile Delivery Excellence, June 2025).
+- DE Web Factory Quarter Hero, three times (third in November 2026).
+- Eagle Recognition, AI Initiative 2026 (November 2026), one of 22 recognized.
+- Vodafone Germany Web Factory Wall of Appreciation.
+
+## Education
+
+- LL.B., Helwan University, 2016 to 2020.
+- Open Source Applications diploma (9 months), Information Technology Institute (ITI), from October 2022. Later taught HTML and CSS in ITI's full-stack code camp.
+
+## Links
+
+- [Site](https://hossamfahmy.com/)
+- [CV (PDF)](https://hossamfahmy.com/Hossam-Fahmy-CV.pdf)
+- [LinkedIn](https://www.linkedin.com/in/hossamfahmi)
+- [GitHub](https://github.com/hossameldinfahmi)
+- [Founder page](https://hossamfahmy.com/me/)
+- Email: hossameldinfahmi@gmail.com
