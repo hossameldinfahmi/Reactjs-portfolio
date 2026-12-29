@@ -327,3 +327,37 @@ html.wiping::before { content: ""; position: fixed; inset: 0; z-index: 99; backg
   .awards__stars span, .js .hero .word.split .c { transform: none; }
   .wipe { display: none; }
 }
+
+/* ================= v4: staged arrival, kinetic type, dock, grain ================= */
+/* grain: one fixed tile of black and white specks, so it reads on paper, ink and blue alike */
+body::after { content: ""; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: .045; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 1'/%3E%3CfeFuncG type='discrete' tableValues='0 1'/%3E%3CfeFuncB type='discrete' tableValues='0 1'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); background-size: 220px 220px; }
+
+/* staged arrival: the page opens as its own blueprint, then the lens closes down to the cursor */
+.js .hero__xray { clip-path: circle(150% at 62% 45%); }
+.js .top, .js .hero__surface .hero__meta, .js .hero__surface .hero__foot, .js .hud { animation: arrive .8s var(--ease) 1s both; }
+@keyframes arrive { from { opacity: 0; } }
+
+/* kinetic band: variable width and position both follow the scroll */
+.band { --bp: .5; border-top: 1px solid var(--ink); padding: clamp(40px, 6vw, 84px) 0; overflow: hidden; }
+.band__h { margin: 0 var(--pad) clamp(18px, 3vw, 32px); font-weight: 400; color: var(--muted); }
+.band__row { display: flex; white-space: nowrap; font-size: clamp(72px, 15vw, 250px); line-height: .86; will-change: transform; }
+.band__row span { flex: none; padding-right: .18em; }
+.band__row--a { --w: calc(62 + var(--bp) * 63); transform: translate3d(calc(var(--bp) * -34%), 0, 0); }
+.band__row--b { --w: calc(125 - var(--bp) * 63); transform: translate3d(calc(-46% + var(--bp) * 34%), 0, 0); color: transparent; -webkit-text-stroke: 2px var(--blue); margin-top: .06em; }
+.band__row--a, .band__row--b { font-stretch: calc(var(--w) * 1%); font-variation-settings: "wdth" var(--w); }
+.band__p { margin: clamp(22px, 3.4vw, 44px) var(--pad) 0; max-width: 34em; font-size: clamp(18px, 1.6vw, 24px); line-height: 1.35; letter-spacing: -.01em; }
+@media (max-width: 760px) { .band__row--b { -webkit-text-stroke-width: 1.5px; } }
+
+/* dock: section jumps and scroll position, shown once the hero is behind you */
+.dock { position: fixed; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 45; display: flex; align-items: stretch; background: var(--ink); color: var(--paper); border: 1px solid var(--ink); outline: 1px solid rgba(236, 233, 226, .4); box-shadow: 0 10px 30px rgba(0, 0, 0, .22); transform: translate(-50%, 180%); transition: transform .5s var(--ease); max-width: calc(100vw - 20px); }
+.dock.on { transform: translate(-50%, 0); }
+.dock a { padding: 13px 14px; transition: background-color .25s, color .25s; }
+.dock a:hover { background: #2A2A2A; }
+.dock a[aria-current="true"] { background: var(--blue); color: #fff; }
+.dock__p { padding: 13px 14px; min-width: 62px; text-align: right; background: var(--paper); color: var(--ink); font-variant-numeric: tabular-nums; }
+.dock__p b { font-weight: 500; }
+@media (max-width: 420px) { .dock a { padding: 13px 11px; } .dock__p { min-width: 54px; padding-inline: 10px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .hero__xray { clip-path: circle(0 at 50% 50%); }
+}

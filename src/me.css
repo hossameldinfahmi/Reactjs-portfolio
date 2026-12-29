@@ -373,3 +373,16 @@ html[dir=rtl] .demo.play .sms{animation-name:smsr}
   .card{min-height:0}
   .card .card__cta{margin-top:20px}
 }
+
+/* ================= v11: grain, and where the views come from ================= */
+body::after{content:"";position:fixed;inset:0;z-index:15;pointer-events:none;opacity:.038;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' x='0' y='0' width='100%25' height='100%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='discrete' tableValues='0 1'/%3E%3CfeFuncG type='discrete' tableValues='0 1'/%3E%3CfeFuncB type='discrete' tableValues='0 1'/%3E%3CfeFuncA type='linear' slope='0' intercept='1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px}
+.mix{display:grid;gap:8px;margin-top:4px}
+.mix__bar{display:flex;gap:3px;height:12px}
+.mix__bar i{flex:var(--v) 0 0;min-width:5px;border-radius:3px;background:var(--lime)}
+.mix__bar i:nth-child(2){background:var(--paper)}
+.mix__bar i:nth-child(3){background:var(--dim)}
+.mix__key{display:flex;flex-wrap:wrap;gap:4px 16px;font-family:var(--mono)!important;font-size:11px!important;font-weight:500!important;letter-spacing:.04em!important;text-transform:none;color:#CFCBC0}
+.mix__key span{display:inline-flex;align-items:center;gap:6px;direction:ltr;unicode-bidi:isolate}
+.mix__key span::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--lime)}
+.mix__key span:nth-child(2)::before{background:var(--paper)}
+.mix__key span:nth-child(3)::before{background:var(--dim)}

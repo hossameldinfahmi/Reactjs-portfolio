@@ -14,6 +14,11 @@ const tickClock = () => { if (clock) clock.textContent = fmt.format(new Date());
 tickClock();
 setInterval(tickClock, 1000);
 
+/* ---------- Keep the year current ---------- */
+const year = new Date().getFullYear();
+document.querySelectorAll('[data-yy]').forEach((el) => { el.textContent = String(year).slice(2); });
+document.querySelectorAll('[data-yyyy]').forEach((el) => { el.textContent = String(year); });
+
 /* ---------- Fit giant type to its box ---------- */
 const fitAll = () => {
   const groups = new Map<string, HTMLElement[]>();
@@ -60,7 +65,10 @@ const ring = document.querySelector<HTMLElement>('.ring');
 
 if (hero && xray && ring) {
   let W = hero.clientWidth, H = hero.clientHeight;
-  let tx = W * 0.62, ty = H * 0.45, lx = tx, ly = ty, r = 0;
+  let tx = W * 0.62, ty = H * 0.45, lx = tx, ly = ty;
+  // Staged arrival: start with the blueprint covering the whole hero, then close the lens.
+  let r = reduce ? 0 : Math.hypot(W, H) * 1.05;
+  let introUntil = reduce ? 0 : performance.now() + 1900;
   let active = false, open = false, visible = true, raf = 0, idleT = 0;
 
   const measure = () => { W = hero.clientWidth; H = hero.clientHeight; };
@@ -75,7 +83,7 @@ if (hero && xray && ring) {
   hero.addEventListener('pointermove', (e) => point(e.clientX, e.clientY));
   hero.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') active = false; });
   hero.addEventListener('touchmove', (e) => { const t = e.touches[0]; if (t) point(t.clientX, t.clientY); }, { passive: true });
-  hero.addEventListener('click', (e) => { open = !open; point(e.clientX, e.clientY); });
+  hero.addEventListener('click', (e) => { introUntil = 0; open = !open; point(e.clientX, e.clientY); });
 
   const loop = (t: number) => {
     if (!active && !reduce) {
@@ -85,13 +93,14 @@ if (hero && xray && ring) {
     const base = Math.min(170, Math.max(90, W * 0.3));
     const target = open ? Math.hypot(W, H) : base;
     const k = active ? 0.16 : 0.05;
+    const intro = t < introUntil;
     lx += (tx - lx) * k; ly += (ty - ly) * k;
-    r += (target - r) * (open ? 0.07 : 0.12);
+    if (!intro || t > introUntil - 1450) r += (target - r) * (intro ? 0.055 : open ? 0.07 : 0.12);
     xray.style.clipPath = `circle(${r.toFixed(1)}px at ${lx.toFixed(1)}px ${ly.toFixed(1)}px)`;
     const d = r * 2 + 28;
     ring.style.width = ring.style.height = `${d}px`;
     ring.style.transform = `translate3d(${lx - d / 2}px, ${ly - d / 2}px, 0)`;
-    ring.style.opacity = open ? '0' : '1';
+    ring.style.opacity = open || r > base * 1.5 ? '0' : '1';
     raf = visible ? requestAnimationFrame(loop) : 0;
   };
 
@@ -117,12 +126,36 @@ const layers = document.querySelector<HTMLElement>('.layers');
 const layerEls = layers ? [...layers.querySelectorAll<HTMLElement>('.ly')] : [];
 const layerItems = layers ? [...layers.querySelectorAll<HTMLElement>('.layers__list li')] : [];
 const commits = document.querySelector<HTMLElement>('.commits');
-let lastOn = -2;
+const band = document.querySelector<HTMLElement>('.band');
+const dock = document.querySelector<HTMLElement>('.dock');
+const dockP = document.getElementById('dock-p');
+const footEl = document.querySelector<HTMLElement>('.foot');
+const dockLinks = dock ? [...dock.querySelectorAll<HTMLAnchorElement>('a')] : [];
+const dockTargets = dockLinks.map((a) => document.getElementById(a.hash.slice(1)));
+let lastOn = -2, lastDock = -1, lastPct = -1;
 
 const onScroll = () => {
   const vh = window.innerHeight;
   const max = document.documentElement.scrollHeight - vh;
-  root.style.setProperty('--sp', max > 0 ? (window.scrollY / max).toFixed(4) : '0');
+  const sp = max > 0 ? window.scrollY / max : 0;
+  root.style.setProperty('--sp', sp.toFixed(4));
+
+  if (dock) {
+    // Shown between the hero and the footer; both already carry their own links.
+    dock.classList.toggle('on', window.scrollY > vh * 0.7 && (!footEl || footEl.getBoundingClientRect().top > vh * 0.82));
+    const pct = Math.round(sp * 100);
+    if (pct !== lastPct && dockP) { lastPct = pct; dockP.textContent = String(pct); }
+    let cur = 0;
+    dockTargets.forEach((el, i) => { if (el && el.getBoundingClientRect().top <= vh * 0.5) cur = i; });
+    if (cur !== lastDock) {
+      lastDock = cur;
+      dockLinks.forEach((a, i) => { if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    }
+  }
+  if (band && !reduce) {
+    const b = band.getBoundingClientRect();
+    if (b.top < vh && b.bottom > 0) band.style.setProperty('--bp', clamp((vh - b.top) / (vh + b.height)).toFixed(4));
+  }
 
   if (layers && !reduce) {
     const b = layers.getBoundingClientRect();

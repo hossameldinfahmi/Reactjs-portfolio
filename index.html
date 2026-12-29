@@ -24,7 +24,7 @@
 
   <div class="scrollbar" aria-hidden="true"></div>
   <header class="top">
-    <a href="#top" class="mono brand">HF/26 — Hossam Fahmy</a>
+    <a href="#top" class="mono brand">HF/<span data-yy>26</span> — Hossam Fahmy</a>
     <nav aria-label="Primary">
       <a class="u" href="#log">Log</a>
       <a class="u" href="#work">Work</a>
@@ -33,6 +33,16 @@
       <span class="mono muted clock hide-sm">Cairo <time id="clock">--:--:--</time></span>
     </nav>
   </header>
+
+  <nav class="dock mono" aria-label="Sections">
+    <a href="#top">Top</a>
+    <a href="#layers" class="hide-sm">Layers</a>
+    <a href="#log">Log</a>
+    <a href="#work">Work</a>
+    <a href="#kit" class="hide-sm">Kit</a>
+    <a href="#contact">Contact</a>
+    <span class="dock__p" aria-hidden="true"><b id="dock-p">0</b>%</span>
+  </nav>
 
   <main id="main">
     <section id="top" class="hero" aria-label="Intro">
@@ -190,7 +200,13 @@
         <span class="info"><span class="desc">Enterprise logistics platform at Obeikan Digital — 5 major releases.</span><span class="mega metric">+40% perf</span><span class="mono stack">Angular · NgRx · lazy loading · AOT</span></span>
       </a>
     </section>
-    <section class="kit" aria-labelledby="kit-h">
+    <section class="band" aria-labelledby="band-h">
+      <h2 id="band-h" class="mono band__h">The stack today, and where it goes next</h2>
+      <div class="band__row band__row--a mega" aria-hidden="true"><span>Angular · React · TypeScript · Next.js · RxJS · Node.js · </span><span>Angular · React · TypeScript · Next.js · RxJS · Node.js · </span></div>
+      <div class="band__row band__row--b mega" aria-hidden="true"><span>React Native · Backend · AI-assisted engineering · </span><span>React Native · Backend · AI-assisted engineering · </span><span>React Native · Backend · AI-assisted engineering · </span></div>
+      <p class="band__p">Today I ship Angular and React at Vodafone scale. Next, I’m taking the same care into React Native, backend services and AI-assisted engineering.</p>
+    </section>
+    <section id="kit" class="kit" aria-labelledby="kit-h">
       <h2 id="kit-h" class="mega kit__h reveal">What I work with</h2>
       <div class="kit__grid">
         <div class="kit__col reveal"><h3 class="mono">Frontend</h3><ul><li>Angular</li><li>React</li><li>Next.js</li><li>TypeScript</li><li>RxJS</li><li>NgRx</li><li>SCSS</li><li>Tailwind CSS</li><li>Angular Material</li><li>Material UI</li></ul></div>
@@ -227,7 +243,7 @@
       <a class="u side" href="/me/" data-wipe="#0B0B0B">I also founded a startup ↗</a>
     </div>
     <div class="foot__bar">
-      <span class="mono">© 2026 Hossam Fahmy — Cairo</span>
+      <span class="mono">© <span data-yyyy>2026</span> Hossam Fahmy — Cairo</span>
       <span class="mono">Hand-built. Zero templates.</span>
       <a class="mono u" href="#top">Back to top ↑</a>
     </div>
