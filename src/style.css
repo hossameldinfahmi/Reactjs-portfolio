@@ -305,7 +305,7 @@ html.wiping::before { content: ""; position: fixed; inset: 0; z-index: 99; backg
 .kit__col li { font-size: clamp(19px, 1.7vw, 25px); font-weight: 550; letter-spacing: -.01em; line-height: 1.5; transition: color .2s, transform .3s var(--ease); }
 .kit__col li:hover { color: #8FA0FF; transform: translateX(8px); }
 .awards { margin-top: clamp(56px, 8vw, 110px); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid #2A2A2A; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 28px clamp(32px, 6vw, 96px); align-items: start; }
-.awards__stars { display: flex; gap: .04em; font-size: clamp(64px, 11vw, 190px); line-height: .8; color: #8FA0FF; }
+.awards__stars { display: flex; gap: .04em; font-size: clamp(52px, 9vw, 156px); line-height: .8; color: #8FA0FF; }
 .awards__stars span { display: inline-block; transform: scale(0) rotate(-140deg); transition: transform .9s cubic-bezier(.3, 1.5, .5, 1); transition-delay: calc(var(--i) * 140ms); }
 .awards.in .awards__stars span { transform: none; }
 .awards__big { font-size: clamp(30px, 3.4vw, 56px); line-height: .9; margin-bottom: 20px; }
